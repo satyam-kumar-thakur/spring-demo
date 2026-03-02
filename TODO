@@ -1,0 +1,70 @@
+Auth routes
+POST /auth/register
+POST /auth/login
+
+
+Tasks routes
+
+POST /tasks - Create Task
+{
+  "title": "Finish backend API",
+  "description": "Complete task routes",
+  "priority": "high",
+  "dueDate": "2026-03-01",
+  "status": "pending"
+}
+
+GET /tasks - filter/pagination
+?page=1
+&limit=10
+&status=pending
+&priority=high
+&search=backend
+&sortBy=dueDate
+&order=asc
+
+GET /tasks/:taskId
+PUT /tasks/:taskId
+{
+  "status": "completed"
+}
+
+DELETE /tasks/:taskId
+
+
+optional
+PATCH /tasks/bulk
+{
+  "taskIds": ["1", "2"],
+  "status": "completed"
+}
+GET /tasks/stats
+returns: {
+  "total": 40,
+  "pending": 10,
+  "in_progress": 15,
+  "completed": 15
+}
+
+
+suggested db schema
+Users:
+id
+name
+email
+password
+createdAt
+
+Tasks:
+id
+title
+description
+status
+priority
+dueDate
+userId
+createdAt
+updatedAt
+isDeleted
+
+

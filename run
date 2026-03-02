@@ -1,0 +1,9 @@
+//take following parameters and if param[1] is "compile" then run "mvn compile" else if param[1] is "install" then run "mvn clean install" else if param[1] is empty or "run" then run "mvn spring-boot:run"
+#!/bin/bash
+if [ "$1" == "compile" ]; then
+    mvn compile
+elif [ "$1" == "install" ]; then
+    mvn clean install
+else
+    mvn spring-boot:run
+fi
